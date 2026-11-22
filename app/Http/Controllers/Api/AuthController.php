@@ -1,0 +1,75 @@
+<?php
+
+namespace App\Http\Controllers\Api;
+
+use App\Http\Controllers\Controller;
+use App\Models\User;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+
+class AuthController extends Controller
+{
+    public function register(Request $request) 
+    {
+        //validate the registration details
+        //unique:users, email - Prevents duplicate email addresses.
+        //Requires a matching password_confirmation field.
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email'],
+            'password' => ['required', 'string', 'min:8', 'confirmed']
+        ]);
+
+        //Create the user in DB
+        $user = User::create($validated);
+
+        //Authenticate the newly registered user
+        Auth::login($user);
+
+        //Regenerate the session ID
+        $request->session()->regenerate();
+
+        //Returns the newly registered user with HTTP status 201 Created.
+        return response()->json([
+            'user' => $user,
+        ], 201);
+    }
+
+    public function login(Request $request) 
+    {
+        //validate the login details
+        $validated = $request->validate([
+            'email' => ['required', 'string', 'email'],
+            'password' => ['required', 'string']
+        ]);
+
+        //Attempt to authenticate the user
+        if(!Auth::attempt($validated)) {
+            return response()->json([
+                'message' => 'The provided credentials are incorrect',
+            ], 401);
+        }
+
+        //Regenerate the session ID - helps protect against fixation attacks
+        $request->session()->regenerate();
+
+        //Returns the response, the user details and status code
+        return response()->json([
+            'user' => Auth::user()
+        ], 200);
+    }
+
+    public function logout(Request $request) 
+    {
+        //invalidate the current session - removing its session data and regenerating the session ID. This helps prevent someone from reusing the previous authenticated session.
+        $request->session()->invalidate();
+
+        //generate a new CSRF token
+        $request->session()->regenerateToken();
+
+        //Returns HTTP 200 OK with a json confirmation message.
+        return response()->json([
+            'message' => 'Successfully logged out.'
+        ]);
+    }
+}
