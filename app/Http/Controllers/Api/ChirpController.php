@@ -3,15 +3,17 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Http\Resources\ChirpResource;
 use App\Models\Chirp;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Support\Facades\Gate;
 
 class ChirpController extends Controller
 {
     // public means the method can be accessed from outside the class
-    public function index(): JsonResponse // Explicit return type
+    public function index(): AnonymousResourceCollection //Represents a collection of resources created using Resource::collection()
     {
         // Eloquent query
         // Chirp:: calls a static method on the Chirp model
@@ -23,32 +25,30 @@ class ChirpController extends Controller
             ->latest()
             ->get();
 
-        // returns a json response to the FE.
-        // ['chirps' => $chirps] - passes the retrieved Chirps collection
-        return response()->json([
-            'chirps' => $chirps,
-        ], 200);
+        return ChirpResource::collection($chirps);
+        //returns 200 ok by default
+        //This tells Laravel to transform every Chirp in the Eloquent collection using your ChirpResource.
+        //Each Chirp will have the same structure you defined in the resource.
     }
 
     // public means the method can be accessed from outside the class
     //The parameter is the Chirp model and not an int id. This is because Laravel supports implicit route model binding. 
     //When a request to /chirps/15 is received, Laravel takes the 15 from the route param and queries the chirps database table for a record with that ID. It retrieves the Chirp 15 and injects this in to the show method. 
     //If there is no Chirp 15 then Laravel automatically returns a 404 not found response.
-    public function show(Chirp $chirp): JsonResponse
+    public function show(Chirp $chirp): JsonResponse // Explicit return type - represents a single resource like one chirp
     {
         //using load() eager loads relationships on an existing model that has already been retrieved (via model binding in the parameter)
         $chirp->load('user');
 
-        //This returns the individual Chirp, including its associated user, as JSON with a status code.
-        return response()->json([
-            'chirp' => $chirp,
-        ], 200);
+        return (new ChirpResource($chirp))
+            ->response()
+            ->setStatusCode(200);
     }
 
     // public means the method can be accessed from outside the class
     // Laravel injects the incoming HTTP request into the method.
     // The Request object gives us access to the submitted data, authenticated user, headers, cookies etc
-    public function store(Request $request): JsonResponse // Explicit return type
+    public function store(Request $request): JsonResponse // Explicit return type - represents a single resource like one chirp
     {
         // validates the request body's message.
         // if it fails it returns status 422 Unprocessable content
@@ -63,11 +63,49 @@ class ChirpController extends Controller
             'message' => $validated['message'],
         ]);
 
-        // returns a json response to the FE.
-        //returns the chirp as a json response with 201 ok status code
+        //this loads the associated User model so that ChirpResource can access:
+        //$this->user->id etc
+        $chirp->load('user');
+
+        //returns a resource response rather than json
+        //new ChirpResource($chirp) creates a resource around the Chirp model.
+        //response() converts the resource into an HTTP response.
+        //setStatusCode(201) preserves the successful creation status. (by default laravel wraps a resource response in a data property)
+        return (new ChirpResource($chirp))
+            ->response()
+            ->setStatusCode(201);
+
+        /* The new response looks like this:
+        {
+            "data": {
+                "id": 4,
+                "message": "Hello from Chirper!",
+                "created_at": "2026-11-22T10:00:00.000000Z",
+                "updated_at": "2026-11-22T10:00:00.000000Z",
+                "user": {
+                    "id": 2,
+                    "name": "Jane Smith"
+                }
+            }
+        }        
+
+        instead of this:
         return response()->json([
             'chirp' => $chirp,
         ], 201);
+
+        resulting in this:
+        {
+            "chirp": {
+                "message": "Hello from Chirper!",
+                "user_id": 2,
+                "updated_at": "2026-11-22T10:00:00.000000Z",
+                "created_at": "2026-11-22T10:00:00.000000Z",
+                "id": 4
+            }
+        }
+
+        */
     }
 
     // public means the method can be accessed from outside the class
@@ -85,10 +123,12 @@ class ChirpController extends Controller
         //using update() method to replace the existing chirp with the new values.
         $chirp->update($validated);
 
+        $chirp->load('user');
+
         //returns the updated chirp as a json response with 200 ok status code
-        return response()->json([
-            'chirp' => $chirp,
-        ], 200);
+        return (new ChirpResource($chirp))
+            ->response()
+            ->setStatusCode(200);
     }
 
     //The parameter is the Chirp model and not an int id. This is because Laravel supports implicit route model binding. 
