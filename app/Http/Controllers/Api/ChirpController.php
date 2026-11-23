@@ -23,7 +23,7 @@ class ChirpController extends Controller
         // the results are returned as an Eloquent Collection
         $chirps = Chirp::with('user')
             ->latest()
-            ->get();
+            ->paginate(10);
 
         return ChirpResource::collection($chirps);
         //returns 200 ok by default
