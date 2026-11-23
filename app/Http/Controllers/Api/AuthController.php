@@ -3,13 +3,15 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Http\Resources\UserResource;
 use App\Models\User;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
 class AuthController extends Controller
 {
-    public function register(Request $request) 
+    public function register(Request $request): JsonResponse
     {
         //validate the registration details
         //unique:users, email - Prevents duplicate email addresses.
@@ -29,13 +31,22 @@ class AuthController extends Controller
         //Regenerate the session ID
         $request->session()->regenerate();
 
-        //Returns the newly registered user with HTTP status 201 Created.
-        return response()->json([
-            'user' => $user,
-        ], 201);
+        return (new UserResource($user))
+            ->response()
+            ->setStatusCode(201);
+
+        //the response looks like this using the user resource defined response:
+        // {
+        //     "data": {
+        //         "id": 2,
+        //         "name": "Jane Smith",
+        //         "email": "jane@example.com",
+        //         "created_at": "2026-11-19T21:44:21.000000Z"
+        //     }
+        // }
     }
 
-    public function login(Request $request) 
+    public function login(Request $request): JsonResponse
     {
         //validate the login details
         $validated = $request->validate([
@@ -44,7 +55,7 @@ class AuthController extends Controller
         ]);
 
         //Attempt to authenticate the user
-        if(!Auth::attempt($validated)) {
+        if (!Auth::attempt($validated)) {
             return response()->json([
                 'message' => 'The provided credentials are incorrect',
             ], 401);
@@ -53,13 +64,13 @@ class AuthController extends Controller
         //Regenerate the session ID - helps protect against fixation attacks
         $request->session()->regenerate();
 
-        //Returns the response, the user details and status code
-        return response()->json([
-            'user' => Auth::user()
-        ], 200);
+        //$request->user() is used here because it retrieves the currently authenticated user, that has just been established by Auth::attempt()
+        return (new UserResource($request->user()))
+            ->response()
+            ->setStatusCode(200);
     }
 
-    public function logout(Request $request) 
+    public function logout(Request $request)
     {
         //invalidate the current session - removing its session data and regenerating the session ID. This helps prevent someone from reusing the previous authenticated session.
         $request->session()->invalidate();

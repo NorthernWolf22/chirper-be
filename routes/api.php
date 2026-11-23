@@ -7,12 +7,13 @@
 
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\ChirpController;
+use App\Http\Resources\UserResource;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/user', function (Request $request) {
-    // Laravel retrieves the currently authenticated user associated with the request. (see below for eg)
-    return $request->user();
+Route::get('/user', function (Request $request): UserResource {
+    return new UserResource($request->user());
+    //setting the user resource directly which is why there is no need for ->response(), that is only needed when we are setting a http status code.
 })->middleware('auth:sanctum');
 
 // Auth - Register route
