@@ -11,30 +11,31 @@ use App\Http\Resources\UserResource;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
+//Retrieve authenticated user
 Route::get('/user', function (Request $request): UserResource {
     return new UserResource($request->user());
     //setting the user resource directly which is why there is no need for ->response(), that is only needed when we are setting a http status code.
 })->middleware('auth:sanctum');
 
-// Auth - Register route
+// Auth - Register a new user
 Route::post('/register', [AuthController::class, 'register']);
 
-// Auth - Login route
+// Auth - Authenticated a user
 Route::post('/login', [AuthController::class, 'login']);
 
-// Auth - logout route
+// Auth - End an authenticated session
 // This middleware ensures that only an authenticated user can access the logout endpoint
 // rejected users receive a 401, Unauthorised response
 Route::post('/logout', [AuthController::class, 'logout'])
     ->middleware('auth:sanctum');
 
-// Chirps - Get Chirps
+// Chirps - Retrieve paginated chirps
 Route::get('/chirps', [ChirpController::class, 'index']);
 
-// Chirps - Get an individual Chirp
+// Chirps - Retrieve an individual chirp
 Route::get('/chirps/{chirp}', [ChirpController::class, 'show']);
 
-// Chirps - Store Chirp
+// Chirps - Create a chirp
 // This middleware ensures that only an authenticated user can post to the chirps endpoint
 // rejected users receive a 401, Unauthorised response
 Route::post('/chirps', [ChirpController::class, 'store'])
@@ -43,7 +44,7 @@ Route::post('/chirps', [ChirpController::class, 'store'])
 // Chirps - Update a chirp
 // This middleware ensures that only an authenticated user can update a chirp post
 // rejected users receive a 401, Unauthorised response
-Route::put('chirps/{chirp}', [ChirpController::class, 'update'])
+Route::put('/chirps/{chirp}', [ChirpController::class, 'update'])
     ->middleware('auth:sanctum');
 
 // Chirps - Delete a chirp
