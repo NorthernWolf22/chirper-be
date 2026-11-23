@@ -22,10 +22,12 @@ class ChirpResource extends JsonResource //ChirpResource inherits JSONResource's
             'message' => $this->message,
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,
-            'user' => [
-                'id' => $this->user->id,
-                'name' => $this->user->name,
-            ],
+            'user' => $this->whenLoaded('user', function() {
+                return [
+                    'id' => $this->user->id,
+                    'name' => $this->user->name
+                ];
+            })
         ];
     }
 }

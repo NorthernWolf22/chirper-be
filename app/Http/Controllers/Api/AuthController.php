@@ -57,7 +57,7 @@ class AuthController extends Controller
         //Attempt to authenticate the user
         if (!Auth::attempt($validated)) {
             return response()->json([
-                'message' => 'The provided credentials are incorrect',
+                'message' => 'The provided credentials are incorrect.',
             ], 401);
         }
 
@@ -70,7 +70,7 @@ class AuthController extends Controller
             ->setStatusCode(200);
     }
 
-    public function logout(Request $request)
+    public function logout(Request $request): JsonResponse
     {
         //invalidate the current session - removing its session data and regenerating the session ID. This helps prevent someone from reusing the previous authenticated session.
         $request->session()->invalidate();
