@@ -1,58 +1,87 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+<h1>Chirper - backend</h1>
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+<h2>Table of contents</h2>
+<ul>
+    <li>Overview</li>
+    <li>Tech stack</li>
+    <li>Key features</li>
+    <li>Project structure</li>
+    <li>Installation</li>
+    <li>Future improvements</li>
+</ul>
 
-## About Laravel
+<h3>Overview</h3>
+<p>Chirper is a full-stack web application inspired by social media platforms, allowing users to create, view, edit and delete short-form posts (Chirps). This repository contains the backend application, built with PHP and Laravel, providing a RESTful API consumed by a separate Next.js frontend. It uses PostgreSQL, hosted on Neon, for persistent data storage. The API handles user registration and authentication, Chirp management and data validation. Authentication is implemented using Laravel Sanctum's session-based authentication, with cookie-based authentication and CSRF protection to secure communication between the frontend and backend. The project was developed to explore modern backend development practices, including REST API design, database relationships, request validation, authentication, authorisation and API resource transformation.</p>
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+<h3>Tech stack</h3>
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+![PHP](https://img.shields.io/badge/PHP-777BB4?logo=php&logoColor=white)
+![Laravel](https://img.shields.io/badge/Laravel-FF2D20?logo=laravel&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white)
+![Neon](https://img.shields.io/badge/Neon-00E599?logo=neon&logoColor=black)
+![VS Code](https://img.shields.io/badge/VS%20Code-007ACC?logo=visualstudiocode&logoColor=white)
+![GitHub](https://img.shields.io/badge/GitHub-181717?logo=github&logoColor=white)
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+<h3>Key features</h3>
+<h3>PHP</h3>
+<ul>
+    <li><p><strong>Object-Oriented Programming - </strong>Used classes, methods and object-oriented principles to structure application logic within controllers, models and API resources.</p></li>
+    <li><p><strong>Type Declarations - </strong>Applied parameter types, return types and property types to improve code clarity and enforce type safety.</p></li>
+    <li><p><strong>Strict Return Types - </strong>Used explicit return types, including void, array, JsonResponse and Eloquent relationship types, to define expected method outputs.</p></li>
+    <li><p><strong>PHP Attributes - </strong>Utilised PHP attributes, including Laravel's Fillable and Hidden model attributes, to configure model behaviour through native PHP syntax.</p></li>
+    <li><p><strong>Namespaces and Imports - </strong>Used namespaces and use statements to organise classes, manage dependencies and avoid naming conflicts.</p></li>
+    <li><p><strong>Associative Arrays - </strong>Used associative arrays to structure configuration, validation rules, model data and JSON API responses.</p></li>
+    <li><p><strong>Exception Handling - </strong>Worked with exception handling and Laravel's exception mechanisms to manage unsuccessful operations and application errors.</p></li>
+</ul>
 
-## Learning Laravel
+<h3>Laravel</h3>
+<ul>
+    <li><p><strong>Object-Oriented Programming - </strong>Used classes, methods and object-oriented principles to structure application logic within controllers, models and API resources.</p></li>
+    <li><p><strong>Type Declarations - </strong>Applied parameter types, return types and property types to improve code clarity and enforce type safety.</p></li>
+    <li><p><strong>Strict Return Types - </strong>Used explicit return types, including void, array, JsonResponse and Eloquent relationship types, to define expected method outputs.</p></li>
+    <li><p><strong>PHP Attributes - </strong>Utilised PHP attributes, including Laravel's Fillable and Hidden model attributes, to configure model behaviour through native PHP syntax.</p></li>
+    <li><p><strong>Namespaces and Imports - </strong>Used namespaces and use statements to organise classes, manage dependencies and avoid naming conflicts.</p></li>
+    <li><p><strong>Associative Arrays - </strong>Used associative arrays to structure configuration, validation rules, model data and JSON API responses.</p></li>
+    <li><p><strong>Exception Handling - </strong>Worked with exception handling and Laravel's exception mechanisms to manage unsuccessful operations and application errors.</p></li>
+</ul>
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+<h3>Project structure</h3>
+<p>The project structure highlights the architectural approach, folder organisation, and naming conventions that support a scalable and maintainable codebase.</p>
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+<details>
+<summary>chirper-be</summary>
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+- app
+  - Http
+    - Controllers
+      - Api
+        - AuthController.php
+        - ChirpController.php
+      - Controller.php
+    - Resources
+      - ChirpResource.php
+      - UserResource.php
+  - Models
+    - Chirp.php
+    - User.php
+  - Policies
+    - ChirpPolicy.php
+- routes
+  - api.pjp
+  - ...
 
-## Agentic Development
+</details>
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+<h3>Set up & Installation</h3>
+<p>To clone and start the project open a command line terminal and run the following commands in the order provided:</p>
+<ol>
+  <li>git clone https://github.com/NorthernWolf22/chirper-be.git</li>
+  <li>cd chirper-be</li>
+  <li>npm install</li>
+  <li>npm run dev</li>
+</ol>
 
-```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
-```
-
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
-
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+<h3>Future improvements</h3>
+<ul>
+  <li>TBC</li>
+</ul>
