@@ -34,16 +34,6 @@ class AuthController extends Controller
         return (new UserResource($user))
             ->response()
             ->setStatusCode(201);
-
-        //the response looks like this using the user resource defined response:
-        // {
-        //     "data": {
-        //         "id": 2,
-        //         "name": "Jane Smith",
-        //         "email": "jane@example.com",
-        //         "created_at": "2026-11-19T21:44:21.000000Z"
-        //     }
-        // }
     }
 
     public function login(Request $request): JsonResponse

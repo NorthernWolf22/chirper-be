@@ -1,9 +1,7 @@
 <?php
 
-// Defines API endpoints that the Next.js frontend will communicate with, such as registering users, logging in and performing Chirp CRUD operations.
-// API routes automatically receive the /api URL prefix.
-// e.g. Route::get('/chirps', [ChirpController::class, 'index']);
-// the above would be: http://localhost:8000/api/chirps
+// Defines API endpoints that the Next.js frontend will communicate with
+// API routes automatically receive the /api URL prefix e.g. api/chirps
 
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\ChirpController;
@@ -14,40 +12,39 @@ use Illuminate\Support\Facades\Route;
 //Retrieve authenticated user
 Route::get('/user', function (Request $request): UserResource {
     return new UserResource($request->user());
-    //setting the user resource directly which is why there is no need for ->response(), that is only needed when we are setting a http status code.
 })->middleware('auth:sanctum');
 
-// Auth - Register a new user
+// Auth - register a new user
 Route::post('/register', [AuthController::class, 'register']);
 
-// Auth - Authenticated a user
+// Auth - login a user
 Route::post('/login', [AuthController::class, 'login']);
 
-// Auth - End an authenticated session
+// Auth - logout
 // This middleware ensures that only an authenticated user can access the logout endpoint
 // rejected users receive a 401, Unauthorised response
 Route::post('/logout', [AuthController::class, 'logout'])
     ->middleware('auth:sanctum');
 
-// Chirps - Retrieve paginated chirps
+// Chirps - retrieve paginated chirps
 Route::get('/chirps', [ChirpController::class, 'index']);
 
-// Chirps - Retrieve an individual chirp
+// Chirps - retrieve an individual chirp
 Route::get('/chirps/{chirp}', [ChirpController::class, 'show']);
 
-// Chirps - Create a chirp
+// Chirps - create a chirp
 // This middleware ensures that only an authenticated user can post to the chirps endpoint
 // rejected users receive a 401, Unauthorised response
 Route::post('/chirps', [ChirpController::class, 'store'])
     ->middleware('auth:sanctum');
 
-// Chirps - Update a chirp
+// Chirps - update a chirp
 // This middleware ensures that only an authenticated user can update a chirp post
 // rejected users receive a 401, Unauthorised response
 Route::put('/chirps/{chirp}', [ChirpController::class, 'update'])
     ->middleware('auth:sanctum');
 
-// Chirps - Delete a chirp
+// Chirps - delete a chirp
 Route::delete('/chirps/{chirp}', [ChirpController::class, 'destroy'])
     ->middleware('auth:sanctum');
 
