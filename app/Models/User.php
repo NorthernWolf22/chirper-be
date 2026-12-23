@@ -2,21 +2,15 @@
 
 namespace App\Models;
 
-//Provides the factory used to generate test users.
 use Database\Factories\UserFactory;
-//Allows specified attributes to be mass assigned.
 use Illuminate\Database\Eloquent\Attributes\Fillable;
-//Prevents specified attributes appearing in serialized model output.
 use Illuminate\Database\Eloquent\Attributes\Hidden;
-//Enables the model's factory functionality.
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-//
 use Illuminate\Database\Eloquent\Relations\HasMany;
-//Provides Laravel's authentication functionality for users.
 use Illuminate\Foundation\Auth\User as Authenticatable;
-//Allows users to receive notifications.
 use Illuminate\Notifications\Notifiable;
 
+//The Fillable attribute explicitly allows the message field to be mass assigned.
 #[Fillable(['name', 'email', 'password'])]
 //Hidden properties prevent sensitive information, such as passwords, being included when the model is converted into an array or JSON response.
 #[Hidden(['password', 'remember_token'])]
@@ -24,8 +18,7 @@ use Illuminate\Notifications\Notifiable;
 //The User model extends Laravel's Authenticatable class rather than the standard Eloquent Model class
 class User extends Authenticatable
 {
-    /** @use HasFactory<UserFactory> */
-    //usefactory - allows test users to be generated using factories.
+    //hasfactory - allows test users to be generated using factories.
     //notifiable - supports notifications, such as email notifications.
     use HasFactory, Notifiable;
 
@@ -46,7 +39,7 @@ class User extends Authenticatable
 
     public function chirps():HasMany 
     {
-        //$this refers to the current User class
+        //$this refers to the current User object (an instance of the User class)
         //hasMany() tells Eloquent that a user can have multiple Chirp records.
         //Laravel automatically identifies user_id in the chirps table as the foreign key.
         return $this->hasMany(Chirp::class);
